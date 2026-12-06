@@ -1,0 +1,32 @@
+---
+/**
+ * Illustrative line plan of a house arranged around a central courtyard
+ * (nadumuttam). Used where no project photograph is available yet.
+ */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg viewBox="0 0 500 420" class={className} fill="none" stroke-linecap="square" aria-hidden="true" focusable="false">
+  <g class="text-charcoal" stroke="currentColor">
+    <!-- Outer walls with openings -->
+    <path stroke-width="3" d="M60 60 H215 M255 60 H440 V190 M440 230 V360 H290 M250 360 H60 V250 M60 210 V60" />
+    <!-- Internal walls -->
+    <path stroke-width="1.5" d="M60 160 H150 M190 160 H180 M180 60 V100 M180 130 V160 M330 60 V160 H440 M300 160 H310 M60 270 H170 V300 M170 330 V360 M340 360 V280 H440" />
+    <!-- Courtyard -->
+    <rect x="190" y="160" width="140" height="120" stroke-width="1.5" />
+    <rect x="215" y="185" width="90" height="70" stroke-width="0.75" stroke-dasharray="4 4" />
+    <!-- Courtyard columns -->
+    <path stroke-width="4" d="M190 160 h0.1 M330 160 h0.1 M190 280 h0.1 M330 280 h0.1" />
+    <!-- Door swings -->
+    <path stroke-width="0.75" stroke-opacity="0.6" d="M215 60 A40 40 0 0 1 255 100 M180 100 A30 30 0 0 1 150 130" />
+  </g>
+  <g class="text-brass" stroke="currentColor" stroke-width="1">
+    <!-- Verandah edge -->
+    <path d="M40 400 H460" stroke-opacity="0.5" />
+    <path d="M60 385 H440 M54 391 L66 379 M434 391 L446 379" />
+    <path d="M475 60 V360 M469 66 L481 54 M469 366 L481 354" />
+  </g>
+</svg>

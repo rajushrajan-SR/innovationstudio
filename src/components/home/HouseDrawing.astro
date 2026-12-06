@@ -1,0 +1,67 @@
+---
+/**
+ * Fine-line elevation of a sloped-roof Kerala house with a front gable and
+ * verandah, drawn in like an architect's pen on page load. Decorative only.
+ */
+interface Props {
+  class?: string;
+  animate?: boolean;
+}
+const { class: className, animate = true } = Astro.props;
+
+// Each path draws in sequence; `d` is the delay in seconds.
+const lines = [
+  { d: 0.0, o: 0.45, p: 'M0 330 H600' },
+  { d: 0.15, o: 1, p: 'M90 330 V318 H510 V330' },
+  { d: 0.35, o: 1, p: 'M50 210 L190 118 H410 L550 210 Z' },
+  { d: 0.75, o: 1, p: 'M232 168 L300 92 L368 168' },
+  { d: 0.9, o: 0.6, p: 'M250 168 L300 112 L350 168 M300 112 V168 M275 140 H325' },
+  { d: 1.0, o: 0.35, p: 'M115 175 H485 M150 152 H450' },
+  { d: 1.05, o: 1, p: 'M110 210 V318 M490 210 V318' },
+  { d: 1.2, o: 0.8, p: 'M160 210 V318 M235 210 V318 M365 210 V318 M440 210 V318' },
+  { d: 1.35, o: 0.8, p: 'M282 318 V246 H318 V318' },
+  { d: 1.45, o: 0.6, p: 'M180 246 H214 V288 H180 Z M386 246 H420 V288 H386 Z M197 246 V288 M403 246 V288' },
+];
+const dims = [
+  { d: 1.7, p: 'M110 360 H490' },
+  { d: 1.75, p: 'M104 366 L116 354 M484 366 L496 354' },
+  { d: 1.8, p: 'M580 118 V330' },
+  { d: 1.85, p: 'M574 124 L586 112 M574 336 L586 324' },
+];
+---
+
+<svg
+  viewBox="0 0 600 380"
+  class:list={['house-drawing', animate && 'is-animated', className]}
+  fill="none"
+  stroke-width="1"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  <g class="text-charcoal" stroke="currentColor">
+    {lines.map((l) => (
+      <path d={l.p} pathLength="1" stroke-opacity={l.o} style={`--d:${l.d}s`} />
+    ))}
+  </g>
+  <g class="text-brass" stroke="currentColor">
+    {dims.map((l) => <path d={l.p} pathLength="1" style={`--d:${l.d}s`} />)}
+  </g>
+</svg>
+
+<style>
+  .house-drawing { overflow: visible; }
+  .is-animated path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    animation-delay: calc(var(--d) + 0.2s);
+  }
+  @keyframes draw {
+    to { stroke-dashoffset: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .is-animated path { stroke-dashoffset: 0; animation: none; }
+  }
+</style>

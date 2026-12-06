@@ -1,0 +1,151 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { imageKindLabels } from '@/utils/projects';
+
+interface Props {
+  images: { src: ImageMetadata; alt: string; kind: keyof typeof imageKindLabels }[];
+}
+const { images } = Astro.props;
+
+// Large versions for the full-screen viewer.
+const large = await Promise.all(
+  images.map((img) => getImage({ src: img.src, width: Math.min(img.src.width, 2400), format: 'webp' })),
+);
+---
+
+{images.length > 0 && (
+  <div class="gallery" data-gallery>
+    <ul class="grid gap-6 sm:grid-cols-2">
+      {images.map((img, i) => (
+        <li class:list={[img.src.width > img.src.height * 1.4 && 'sm:col-span-2']}>
+          <figure>
+            <button
+              type="button"
+              class="block w-full cursor-zoom-in"
+              data-index={i}
+              aria-label={`View full screen: ${img.alt}`}
+            >
+              <Picture
+                src={img.src}
+                alt={img.alt}
+                formats={['avif', 'webp']}
+                widths={[480, 720, 960, 1280, 1600, 2000]}
+                sizes="(min-width: 640px) 50vw, 100vw"
+                class="w-full h-auto"
+              />
+            </button>
+            <figcaption class="mt-3 text-sm text-graphite">{imageKindLabels[img.kind]}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+
+    <dialog class="lightbox" aria-label="Image viewer">
+      <div class="lightbox-inner">
+        <img alt="" class="lightbox-img" decoding="async" />
+        <p class="lightbox-caption" aria-live="polite"></p>
+        <button type="button" class="lb-btn lb-close" data-close>Close</button>
+        <button type="button" class="lb-btn lb-prev" data-prev aria-label="Previous image">Previous</button>
+        <button type="button" class="lb-btn lb-next" data-next aria-label="Next image">Next</button>
+      </div>
+    </dialog>
+
+    <script
+      type="application/json"
+      data-gallery-data
+      set:html={JSON.stringify(
+        images.map((img, i) => ({ src: large[i]!.src, alt: img.alt, label: imageKindLabels[img.kind] })),
+      )}
+    />
+  </div>
+)}
+
+<style>
+  .lightbox {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    background: rgb(32 33 31 / 0.97);
+    color: var(--color-plaster);
+    border: 0;
+  }
+  .lightbox::backdrop { background: rgb(32 33 31 / 0.9); }
+  .lightbox-inner {
+    position: relative;
+    height: 100%;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    place-items: center;
+    padding: 4.5rem 1rem 1.25rem;
+  }
+  .lightbox-img {
+    max-width: 100%;
+    max-height: calc(100dvh - 8rem);
+    object-fit: contain;
+  }
+  .lightbox-caption { font-size: 0.9rem; opacity: 0.85; padding-top: 0.75rem; }
+  .lb-btn {
+    position: absolute;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+    border: 1px solid rgb(244 242 236 / 0.4);
+  }
+  .lb-btn:hover { background: var(--color-plaster); color: var(--color-charcoal); }
+  .lb-btn:focus-visible { outline: 2px solid var(--color-brass); outline-offset: 2px; }
+  .lb-close { top: 1rem; right: 1rem; }
+  .lb-prev { bottom: 1rem; left: 1rem; }
+  .lb-next { bottom: 1rem; right: 1rem; }
+</style>
+
+<script>
+  type Item = { src: string; alt: string; label: string };
+
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
+    const dataEl = root.querySelector('[data-gallery-data]');
+    const dialog = root.querySelector<HTMLDialogElement>('dialog');
+    const img = root.querySelector<HTMLImageElement>('.lightbox-img');
+    const caption = root.querySelector<HTMLElement>('.lightbox-caption');
+    if (!dataEl || !dialog || !img || !caption) return;
+
+    const items: Item[] = JSON.parse(dataEl.textContent || '[]');
+    let index = 0;
+    let opener: HTMLElement | null = null;
+
+    const show = (i: number) => {
+      index = (i + items.length) % items.length;
+      const item = items[index]!;
+      img.src = item.src;
+      img.alt = item.alt;
+      caption.textContent = `${item.label}, image ${index + 1} of ${items.length}`;
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('button[data-index]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        opener = btn;
+        show(Number(btn.dataset.index));
+        dialog.showModal();
+      });
+    });
+
+    root.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
+    root.querySelector('[data-prev]')?.addEventListener('click', () => show(index - 1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => show(index + 1));
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => opener?.focus());
+
+    // Hide prev/next when there is only one image.
+    if (items.length < 2) {
+      root.querySelectorAll<HTMLElement>('[data-prev], [data-next]').forEach((b) => (b.hidden = true));
+    }
+  });
+</script>

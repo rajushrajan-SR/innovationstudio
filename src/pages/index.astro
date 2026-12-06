@@ -1,0 +1,86 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/home/Hero.astro';
+import FeaturedProjects from '@/components/home/FeaturedProjects.astro';
+import ServicesList from '@/components/home/ServicesList.astro';
+import Philosophy from '@/components/home/Philosophy.astro';
+import Process from '@/components/home/Process.astro';
+import ContactBand from '@/components/common/ContactBand.astro';
+import PlanDrawing from '@/components/home/PlanDrawing.astro';
+import { getProjects, presentationLabels } from '@/utils/projects';
+import { midSentence } from '@/utils/text';
+
+const projects = await getProjects();
+const heroProject = projects.find((p) => p.data.homeHero);
+// Intro image: a real interior photograph if there is one.
+const introProject = projects.find((p) => p.data.presentation === 'interior' && p !== heroProject);
+const featured = projects.filter((p) => p.data.featured && p !== heroProject && p !== introProject);
+const og = heroProject
+  ? await getImage({ src: heroProject.data.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' })
+  : undefined;
+---
+
+<BaseLayout
+  title="Innovations Architectural Studio | Architects in Ezhupunna, Kochi"
+  description="Architectural design, building plans, K-SMART permit drawing assistance, estimates for bank loans, 3D visualisation and interior design from a studio in Ezhupunna, Kochi, Kerala."
+  overlayHeader={Boolean(heroProject)}
+  ogImage={og?.src}
+  ogImageAlt={heroProject?.data.coverAlt}
+>
+  <Hero
+    image={heroProject?.data.cover}
+    imageAlt={heroProject?.data.coverAlt}
+    imageCaption={heroProject ? `${heroProject.data.title}, ${midSentence(presentationLabels[heroProject.data.presentation])}` : undefined}
+  />
+
+  <section class="container-site py-section" aria-labelledby="intro-heading">
+    <div class="grid gap-12 md:grid-cols-12 items-center">
+      <div class="md:col-span-5">
+        <h2 id="intro-heading" class="text-h2 max-w-[12ch]">A design studio in Ezhupunna, Kochi</h2>
+        <div class="mt-8 prose-studio text-graphite">
+          <p>
+            Innovations Architectural Studio designs homes and commercial buildings, and the interiors
+            within them. We work with families planning their first house, owners reworking an older
+            building, and businesses that need a space that works hard.
+          </p>
+          <p>
+            Each project starts with the people who will use it, then the site, the climate and the budget.
+            The aim is a building that is practical day to day and still a pleasure to come home to, whether
+            its character is traditional Kerala, contemporary, or somewhere in between.
+          </p>
+        </div>
+        <a href="/about/" class="mt-8 text-link">About the studio</a>
+      </div>
+      {introProject && (
+        <figure class="md:col-span-6 md:col-start-7">
+          <Picture
+            src={introProject.data.cover}
+            alt={introProject.data.coverAlt}
+            formats={['avif', 'webp']}
+            widths={[480, 720, 960, 1280]}
+            sizes="(min-width: 768px) 50vw, 100vw"
+            class="w-full h-auto"
+          />
+          <figcaption class="mt-3 text-sm text-graphite">
+            {introProject.data.title}, {midSentence(presentationLabels[introProject.data.presentation])}
+          </figcaption>
+        </figure>
+      )}
+      {!introProject && (
+        <figure class="md:col-span-6 md:col-start-7 bg-plaster-deep p-8 md:p-14">
+          <PlanDrawing class="w-full h-auto" />
+          <figcaption class="mt-6 text-sm text-graphite font-serif italic text-base">
+            Illustrative sketch of a house planned around a central courtyard.
+          </figcaption>
+        </figure>
+      )}
+    </div>
+  </section>
+
+  <FeaturedProjects projects={featured} />
+  <ServicesList />
+  <Philosophy />
+  <Process />
+  <ContactBand />
+</BaseLayout>

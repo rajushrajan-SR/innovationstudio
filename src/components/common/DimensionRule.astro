@@ -1,0 +1,56 @@
+---
+/**
+ * The site's signature line element, drawn like a dimension line on an
+ * architectural drawing: a hairline with oblique tick marks at each end and an
+ * optional annotation set in the middle of the line.
+ */
+interface Props {
+  label?: string;
+  class?: string;
+  tone?: 'light' | 'dark';
+}
+const { label, class: className, tone = 'light' } = Astro.props;
+---
+
+<div class:list={['dim', `dim-${tone}`, className]} role={label ? undefined : 'presentation'}>
+  <span class="dim-line" aria-hidden="true"></span>
+  {label && <span class="dim-label">{label}</span>}
+  {label && <span class="dim-line" aria-hidden="true"></span>}
+</div>
+
+<style>
+  .dim {
+    --tick: 0.7rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--color-brass);
+    padding-inline: calc(var(--tick) / 2);
+  }
+  .dim::before,
+  .dim::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 1px;
+    height: var(--tick);
+    background: currentColor;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .dim::before { left: calc(var(--tick) / 2); }
+  .dim::after { right: calc(var(--tick) / 2); }
+  .dim-line {
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+  }
+  .dim-label {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--color-teak-dark);
+    white-space: nowrap;
+  }
+  .dim-dark .dim-label { color: var(--color-plaster-deep); }
+</style>

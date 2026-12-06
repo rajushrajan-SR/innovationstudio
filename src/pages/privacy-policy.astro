@@ -1,0 +1,71 @@
+---
+// DRAFT: review with the client (and a legal adviser if needed) before launch,
+// and update whenever analytics, a contact form or other services are added.
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageIntro from '@/components/common/PageIntro.astro';
+import { business } from '@/data/business';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Privacy policy', href: '/privacy-policy/' },
+];
+const updated = '6 December 2026';
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description={`How ${business.name} handles information when you visit this website or contact the studio.`}
+>
+  <PageIntro title="Privacy policy" intro={`Last updated ${updated}.`} crumbs={crumbs} />
+
+  <section class="container-site pb-section">
+    <div class="prose-studio text-graphite policy">
+      <h2>What this website collects</h2>
+      <p>
+        This website does not use a contact form, user accounts, advertising trackers or analytics
+        cookies. You can browse it without giving us any personal information.
+      </p>
+      <p>
+        Like most websites, our hosting provider may keep standard technical logs, such as IP address,
+        browser type and the pages requested, to keep the site secure and working. We do not use these
+        logs to identify visitors.
+      </p>
+
+      <h2>When you contact us</h2>
+      <p>
+        If you call, send a WhatsApp message or email us, we receive the details you choose to share,
+        such as your name, phone number, email address and information about your project. We use these
+        only to reply to you and to discuss or carry out the work you ask about.
+      </p>
+      <p>
+        WhatsApp and email are provided by third parties, and their own privacy policies apply to how
+        they handle your messages.
+      </p>
+
+      <h2>Sharing your information</h2>
+      <p>
+        We do not sell your information. We share it only where needed to deliver the services you have
+        asked for, or where the law requires it.
+      </p>
+
+      <h2>Your choices</h2>
+      <p>
+        You can ask us what information we hold about you, ask us to correct it, or ask us to delete it
+        when we no longer need it for your project. Contact us at <a href={`mailto:${business.email}`}>{business.email}</a>.
+      </p>
+
+      <h2>Changes to this policy</h2>
+      <p>If we add new features to the website, such as an enquiry form, we will update this page.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .policy :global(h2) {
+    font-size: var(--text-h4);
+    color: var(--color-charcoal);
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .policy :global(h2:first-child) { margin-top: 0; }
+</style>

@@ -1,0 +1,94 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageIntro from '@/components/common/PageIntro.astro';
+import ProjectCard from '@/components/projects/ProjectCard.astro';
+import ContactBand from '@/components/common/ContactBand.astro';
+import { getProjects, usedCategories, categoryLabel } from '@/utils/projects';
+import { breadcrumbSchema } from '@/utils/schema';
+
+const projects = await getProjects();
+const categories = usedCategories(projects);
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/projects/' },
+];
+---
+
+<BaseLayout
+  title="Projects | House Designs, Interiors and 3D Visualisations"
+  description="Residential designs, traditional Kerala and contemporary houses, interiors and 3D architectural visualisations by Innovations Architectural Studio, Kochi."
+  schema={[breadcrumbSchema(crumbs, Astro.site)]}
+>
+  <PageIntro
+    title="Projects"
+    intro="Houses, interiors and visualisations from the studio. Each image is labelled as a photograph or a 3D render so you know what you are looking at."
+    crumbs={crumbs}
+  />
+
+  <section class="container-site pb-section">
+    {projects.length === 0 ? (
+      <p class="text-lg text-graphite max-w-xl">
+        The portfolio is being prepared. In the meantime, <a href="/contact/" class="underline underline-offset-4 decoration-brass">get in touch</a> and we
+        can share examples of our work directly.
+      </p>
+    ) : (
+      <>
+        {categories.length > 1 && (
+          <div class="filter mb-12 flex flex-wrap gap-x-6 gap-y-3" role="group" aria-label="Filter projects" hidden data-filter>
+            <button type="button" aria-pressed="true" data-cat="all">All projects</button>
+            {categories.map((c) => (
+              <button type="button" aria-pressed="false" data-cat={c}>{categoryLabel(c)}</button>
+            ))}
+          </div>
+        )}
+        <p class="sr-only" aria-live="polite" data-filter-status></p>
+        <ul class="grid gap-x-8 gap-y-16 md:grid-cols-2" data-project-list>
+          {projects.map((p) => (
+            <li data-categories={p.data.categories.join(' ')}>
+              <ProjectCard project={p} headingLevel="h2" />
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </section>
+
+  <ContactBand />
+</BaseLayout>
+
+<style>
+  .filter button {
+    padding-block: 0.35rem;
+    font-size: 0.95rem;
+    color: var(--color-graphite);
+    border-bottom: 1px solid transparent;
+  }
+  .filter button:hover { color: var(--color-charcoal); }
+  .filter button[aria-pressed='true'] {
+    color: var(--color-charcoal);
+    border-bottom-color: var(--color-brass);
+  }
+</style>
+
+<script>
+  // Filtering is an enhancement. Without JavaScript every project is listed and linked.
+  const bar = document.querySelector<HTMLElement>('[data-filter]');
+  const list = document.querySelector<HTMLElement>('[data-project-list]');
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+  if (bar && list) {
+    bar.hidden = false;
+    const buttons = [...bar.querySelectorAll<HTMLButtonElement>('button')];
+    const items = [...list.querySelectorAll<HTMLElement>('li[data-categories]')];
+    const apply = (cat: string) => {
+      let shown = 0;
+      items.forEach((li) => {
+        const match = cat === 'all' || li.dataset.categories!.split(' ').includes(cat);
+        li.hidden = !match;
+        if (match) shown++;
+      });
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+      if (status) status.textContent = `Showing ${shown} project${shown === 1 ? '' : 's'}`;
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.cat!)));
+  }
+</script>

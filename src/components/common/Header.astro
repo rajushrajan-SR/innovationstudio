@@ -1,0 +1,193 @@
+---
+import { primaryNav, primaryCta } from '@/data/navigation';
+import Wordmark from './Wordmark.astro';
+
+interface Props {
+  overlay?: boolean;
+}
+const { overlay = false } = Astro.props;
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+
+<header
+  class:list={['site-header', overlay && 'is-overlay']}
+  data-overlay={overlay ? 'true' : undefined}
+>
+  <div class="container-site flex items-center justify-between gap-6 h-22">
+    <a href="/" class="shrink-0" aria-label="Innovations Architectural Studio, home">
+      <Wordmark />
+    </a>
+
+    <nav aria-label="Primary" class="hidden md:flex items-center gap-9">
+      <ul class="flex items-center gap-10 text-[0.9rem] tracking-[0.04em]">
+        {primaryNav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="nav-link"
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a href={primaryCta.href} class="btn btn-line header-cta">{primaryCta.label}</a>
+    </nav>
+
+    <button
+      type="button"
+      class="md:hidden menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="sr-only">Menu</span>
+      <span aria-hidden="true" class="menu-bars"></span>
+    </button>
+  </div>
+
+  <nav id="mobile-menu" aria-label="Primary" class="mobile-menu md:hidden" hidden>
+    <ul class="container-site py-6 flex flex-col">
+      {primaryNav.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class="block py-3 font-serif text-3xl"
+            aria-current={isCurrent(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+      <li class="pt-6">
+        <a href={primaryCta.href} class="btn btn-solid">{primaryCta.label}</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-plaster);
+    color: var(--color-charcoal);
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .site-header.is-scrolled {
+    border-bottom-color: var(--color-plaster-deep);
+  }
+  /* Overlay mode: transparent over the hero photograph until scrolled or menu opened. */
+  .site-header.is-overlay {
+    position: fixed;
+    inset-inline: 0;
+    background: transparent;
+    color: var(--color-plaster);
+  }
+  .site-header.is-overlay.is-scrolled,
+  .site-header.is-overlay.menu-open {
+    background: var(--color-plaster);
+    color: var(--color-charcoal);
+  }
+  .site-header.is-overlay:not(.is-scrolled):not(.menu-open) .header-cta {
+    color: var(--color-plaster);
+  }
+  .site-header.is-overlay:not(.is-scrolled):not(.menu-open) .header-cta:hover {
+    background: var(--color-plaster);
+    color: var(--color-charcoal);
+  }
+
+  .nav-link {
+    position: relative;
+    padding-block: 0.4rem;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--color-brass);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s;
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+  .header-cta {
+    min-height: 2.6rem;
+    padding: 0.5rem 1.1rem;
+  }
+
+  @media (min-width: 48rem) {
+    .menu-toggle { display: none !important; }
+  }
+  .menu-toggle {
+    width: 3rem;
+    height: 3rem;
+    display: grid;
+    place-items: center;
+  }
+  .menu-bars,
+  .menu-bars::before {
+    display: block;
+    width: 1.6rem;
+    height: 1px;
+    background: currentColor;
+    transition: transform 0.25s;
+  }
+  .menu-bars {
+    position: relative;
+    transform: translateY(-4px);
+  }
+  .menu-bars::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+  }
+  [aria-expanded='true'] .menu-bars {
+    transform: rotate(45deg);
+  }
+  [aria-expanded='true'] .menu-bars::before {
+    transform: translateY(-8px) rotate(-90deg);
+  }
+  .mobile-menu {
+    background: var(--color-plaster);
+    color: var(--color-charcoal);
+    border-bottom: 1px solid var(--color-plaster-deep);
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+
+  if (header) {
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  if (header && toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+      header.classList.toggle('menu-open', open);
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 48rem)').addEventListener('change', () => setOpen(false));
+  }
+</script>

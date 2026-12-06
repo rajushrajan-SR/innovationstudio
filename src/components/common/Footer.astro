@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import { business, telHref, mailHref, whatsappHref, locationLine, socialLinks } from '@/data/business';
+import { primaryNav } from '@/data/navigation';
+import Wordmark from './Wordmark.astro';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const year = new Date().getFullYear();
+---
+
+<footer class="on-dark bg-laterite text-plaster">
+  <div class="container-site pt-20 pb-10">
+    <div class="grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <Wordmark />
+        <p class="mt-6 max-w-xs text-plaster/80 text-[0.95rem]">
+          Architectural design, building planning and interiors from a studio in {business.address.locality}, {business.address.city}.
+        </p>
+      </div>
+
+      <nav aria-label="Footer" class="md:col-span-2">
+        <h2 class="footer-heading">Studio</h2>
+        <ul class="footer-list">
+          <li><a href="/">Home</a></li>
+          {primaryNav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav aria-label="Services" class="md:col-span-3">
+        <h2 class="footer-heading">Services</h2>
+        <ul class="footer-list">
+          {services.map((s) => <li><a href={`/services/${s.id}/`}>{s.data.shortTitle}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="md:col-span-3">
+        <h2 class="footer-heading">Contact</h2>
+        <ul class="footer-list">
+          <li><a href={telHref}>{business.phone.display}</a></li>
+          <li><a href={whatsappHref} target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href={mailHref} class="break-all">{business.email}</a></li>
+          <li class="text-plaster/80">{locationLine}</li>
+        </ul>
+        {socialLinks.length > 0 && (
+          <ul class="mt-6 flex gap-5 text-[0.95rem]">
+            {socialLinks.map((s) => (
+              <li><a href={s.url} rel="noopener me" target="_blank" class="capitalize">{s.network}</a></li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+
+    <div class="mt-16 pt-6 border-t border-plaster/15 flex flex-col gap-3 sm:flex-row sm:justify-between text-sm text-plaster/70">
+      <p>© {year} {business.name}</p>
+      <a href="/privacy-policy/" class="hover:text-plaster">Privacy policy</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer-heading {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--color-brass);
+  }
+  .footer-list {
+    display: grid;
+    gap: 0.55rem;
+    font-size: 0.95rem;
+  }
+  .footer-list a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+</style>

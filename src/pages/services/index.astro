@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageIntro from '@/components/common/PageIntro.astro';
+import ContactBand from '@/components/common/ContactBand.astro';
+import { breadcrumbSchema, serviceSchema } from '@/utils/schema';
+import { midSentence } from '@/utils/text';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services/' },
+];
+const site = Astro.site;
+---
+
+<BaseLayout
+  title="Architecture and Interior Design Services in Kochi"
+  description="Building design and planning, K-SMART permit drawing assistance, building estimates for bank loans, 3D visualisation, interior design and renovation in Kochi, Kerala."
+  schema={[
+    breadcrumbSchema(crumbs, site),
+    ...services.map((s) =>
+      serviceSchema({ name: s.data.title, description: s.data.description, path: `/services/${s.id}/` }, site),
+    ),
+  ]}
+>
+  <PageIntro
+    title="Services"
+    intro="From the first sketch to drawings for your permit and bank loan, each service can be taken on its own or combined into one project."
+    crumbs={crumbs}
+  />
+
+  <section class="container-site pb-section">
+    <ul class="border-t border-charcoal/15">
+      {services.map((s) => (
+        <li class="border-b border-charcoal/15">
+          <article class="grid gap-6 py-12 md:grid-cols-12 md:gap-10">
+            <h2 class="md:col-span-5 text-h3">
+              <a href={`/services/${s.id}/`} class="hover:text-teak-dark">{s.data.title}</a>
+            </h2>
+            <div class="md:col-span-6 md:col-start-7">
+              <p class="text-lg">{s.data.summary}</p>
+              <ul class="mt-5 grid gap-1.5 text-graphite text-[0.98rem]">
+                {s.data.includes.slice(0, 3).map((item) => <li>{item}</li>)}
+              </ul>
+              <a href={`/services/${s.id}/`} class="mt-6 text-link">
+                About {midSentence(s.data.shortTitle)}
+              </a>
+            </div>
+          </article>
+        </li>
+      ))}
+      <li class="border-b border-charcoal/15">
+        <article class="grid gap-6 py-12 md:grid-cols-12 md:gap-10">
+          <h2 class="md:col-span-5 text-h3">Residential and commercial design</h2>
+          <div class="md:col-span-6 md:col-start-7">
+            <p class="text-lg">
+              The studio designs houses, villas and family homes, as well as shops, offices and other
+              commercial buildings. The services above apply to both.
+            </p>
+            <a href="/services/building-design-planning/" class="mt-6 text-link">
+              About building design and planning
+            </a>
+          </div>
+        </article>
+      </li>
+    </ul>
+  </section>
+
+  <ContactBand />
+</BaseLayout>

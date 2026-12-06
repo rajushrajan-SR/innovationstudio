@@ -1,0 +1,136 @@
+---
+import { render } from 'astro:content';
+import { Picture, getImage } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import Gallery from '@/components/projects/Gallery.astro';
+import ContactBand from '@/components/common/ContactBand.astro';
+import { getProjects, presentationLabels, categoryLabel, type Project } from '@/utils/projects';
+import { breadcrumbSchema, absoluteUrl } from '@/utils/schema';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      prev: projects[(i - 1 + projects.length) % projects.length],
+      next: projects[(i + 1) % projects.length],
+    },
+  }));
+}
+
+interface Props {
+  project: Project;
+  prev: Project;
+  next: Project;
+}
+const { project, prev, next } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const path = `/projects/${project.id}/`;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/projects/' },
+  { label: data.title, href: path },
+];
+const site = Astro.site;
+
+const og = await getImage({ src: data.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const imageSchema = site
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'ImageObject',
+      contentUrl: absoluteUrl(og.src, site),
+      caption: data.coverAlt,
+      creditText: 'Innovations Architectural Studio',
+    }
+  : undefined;
+const hasNeighbours = prev.id !== project.id;
+---
+
+<BaseLayout
+  title={`${data.title} | Project`}
+  description={data.summary}
+  ogImage={og.src}
+  ogImageAlt={data.coverAlt}
+  ogType="article"
+  schema={[breadcrumbSchema(crumbs, site), imageSchema]}
+>
+  <section class="container-site pt-10 md:pt-16">
+    <Breadcrumbs crumbs={crumbs} />
+    <div class="mt-10 md:mt-14 grid gap-8 md:grid-cols-12 items-end">
+      <h1 class="md:col-span-8 text-h1">{data.title}</h1>
+      <dl class="md:col-span-4 grid grid-cols-2 gap-4 text-sm md:pb-3">
+        <div>
+          <dt class="font-serif italic text-base text-teak-dark">Category</dt>
+          <dd class="mt-1">{data.categories.map(categoryLabel).join(', ')}</dd>
+        </div>
+        <div>
+          <dt class="font-serif italic text-base text-teak-dark">Shown as</dt>
+          <dd class="mt-1">{presentationLabels[data.presentation]}</dd>
+        </div>
+        {data.location && (
+          <div>
+            <dt class="font-serif italic text-base text-teak-dark">Location</dt>
+            <dd class="mt-1">{data.location}</dd>
+          </div>
+        )}
+        {data.year && (
+          <div>
+            <dt class="font-serif italic text-base text-teak-dark">Year</dt>
+            <dd class="mt-1">{data.year}</dd>
+          </div>
+        )}
+      </dl>
+    </div>
+  </section>
+
+  <figure class="container-site mt-12 md:mt-16">
+    <Picture
+      src={data.cover}
+      alt={data.coverAlt}
+      formats={['avif', 'webp']}
+      widths={[640, 960, 1280, 1600, 1920, 2400]}
+      sizes="(min-width: 1344px) 1248px, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="mx-auto w-auto max-w-full h-auto max-h-[85vh]"
+    />
+  </figure>
+
+  <section class="container-site py-section grid gap-12 md:grid-cols-12">
+    <p class="md:col-span-5 lede">{data.summary}</p>
+    <div class="md:col-span-6 md:col-start-7 prose-studio text-graphite">
+      <Content />
+    </div>
+  </section>
+
+  {data.gallery.length > 0 && (
+    <section class="container-site pb-section" aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading" class="sr-only">More views of {data.title}</h2>
+      <Gallery images={data.gallery} />
+    </section>
+  )}
+
+  {hasNeighbours && (
+    <nav class="container-site pb-section" aria-label="More projects">
+      <ul class="grid gap-6 sm:grid-cols-2 border-t border-charcoal/15 pt-8">
+        <li>
+          <a href={`/projects/${prev.id}/`} rel="prev" class="group block">
+            <span class="text-sm text-graphite">Previous project</span>
+            <span class="mt-1 block font-serif text-h3 group-hover:text-teak-dark">{prev.data.title}</span>
+          </a>
+        </li>
+        <li class="sm:text-right">
+          <a href={`/projects/${next.id}/`} rel="next" class="group block">
+            <span class="text-sm text-graphite">Next project</span>
+            <span class="mt-1 block font-serif text-h3 group-hover:text-teak-dark">{next.data.title}</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  )}
+
+  <ContactBand heading="Planning something similar?" />
+</BaseLayout>

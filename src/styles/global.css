@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/cormorant-garamond';
+@import '@fontsource-variable/manrope';
+
+/*
+ * Design tokens
+ * lime plaster  #F4F2EC  page ground (a touch cooler than ivory, like limewashed walls)
+ * charcoal      #20211F  text and dark surfaces
+ * teak          #80654D  secondary text accents and links on light grounds
+ * brass         #B69A68  drawing lines only (fails text contrast on light grounds)
+ * laterite      #3A2F27  deep footer ground
+ * white         #FFFFFF
+ */
+@theme {
+  --color-plaster: #f4f2ec;
+  --color-plaster-deep: #e9e5dc;
+  --color-charcoal: #20211f;
+  --color-graphite: #55564f;
+  --color-teak: #80654d;
+  --color-teak-dark: #6a5240;
+  --color-brass: #b69a68;
+  --color-laterite: #3a2f27;
+  --color-white: #ffffff;
+
+  --font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+
+  /* Type scale on a 4:3 ratio from a 17px body */
+  --text-body: 1.0625rem;
+  --text-small: 0.875rem;
+  --text-h4: 1.5rem;
+  --text-h3: 2.1rem;
+  --text-h2: clamp(2.4rem, 1.6rem + 3vw, 3.9rem);
+  --text-h1: clamp(3rem, 1.6rem + 5.6vw, 6.6rem);
+  --text-display: clamp(3.4rem, 1.4rem + 8vw, 9.5rem);
+
+  --spacing-section: clamp(6rem, 3rem + 9vw, 11rem);
+  --container-site: 84rem;
+  --container-prose: 38rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-plaster);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    font-size: var(--text-body);
+    line-height: 1.75;
+    font-weight: 400;
+    font-feature-settings: 'kern', 'liga';
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 380;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  h4 { font-weight: 600; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-brass); color: var(--color-charcoal); }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teak);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible { outline-color: var(--color-brass); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: var(--container-site);
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+  }
+
+  .prose-studio {
+    max-width: var(--container-prose);
+  }
+  .prose-studio p + p { margin-top: 1.2em; }
+  .prose-studio a {
+    color: var(--color-teak-dark);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .prose-studio a:hover { color: var(--color-charcoal); }
+
+  .lede {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 1.15rem + 1vw, 2.05rem);
+    line-height: 1.32;
+    font-weight: 400;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.8rem 1.75rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    border: 1px solid currentColor;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .btn-solid {
+    background: var(--color-charcoal);
+    border-color: var(--color-charcoal);
+    color: var(--color-plaster);
+  }
+  .btn-solid:hover { background: var(--color-teak-dark); border-color: var(--color-teak-dark); }
+  .btn-line { color: var(--color-charcoal); }
+  .btn-line:hover { background: var(--color-charcoal); color: var(--color-plaster); }
+  .on-dark .btn-solid { background: var(--color-plaster); color: var(--color-charcoal); border-color: var(--color-plaster); }
+  .on-dark .btn-solid:hover { background: var(--color-brass); border-color: var(--color-brass); }
+  .on-dark .btn-line { color: var(--color-plaster); }
+  .on-dark .btn-line:hover { background: var(--color-plaster); color: var(--color-charcoal); }
+
+  /* Link drawn with a short brass line that extends on hover, echoing the dimension lines. */
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .text-link::after {
+    content: '';
+    display: block;
+    width: 2.25rem;
+    height: 1px;
+    background: var(--color-brass);
+    transition: width 0.35s ease;
+  }
+  .text-link:hover::after { width: 3.75rem; }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    background: var(--color-charcoal);
+    color: var(--color-plaster);
+    padding: 0.75rem 1rem;
+  }
+  .skip-link:focus { top: 1rem; }
+}

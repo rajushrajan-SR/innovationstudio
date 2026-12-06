@@ -1,0 +1,114 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageIntro from '@/components/common/PageIntro.astro';
+import ContactBand from '@/components/common/ContactBand.astro';
+import DimensionRule from '@/components/common/DimensionRule.astro';
+import { team } from '@/data/team';
+import { breadcrumbSchema } from '@/utils/schema';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
+];
+---
+
+<BaseLayout
+  title="About the Studio | Architects in Ezhupunna, Kochi"
+  description="Innovations Architectural Studio is an architectural design, planning and interior design studio in Ezhupunna, Kochi, working on homes and commercial buildings across Kerala."
+  schema={[breadcrumbSchema(crumbs, Astro.site)]}
+>
+  <PageIntro
+    title="About the studio"
+    intro="An architectural design and planning studio in Ezhupunna, Kochi, working on homes, commercial buildings and interiors."
+    crumbs={crumbs}
+  />
+
+  <section class="container-site pb-section grid gap-12 md:grid-cols-12">
+    <p class="md:col-span-5 lede">
+      We design buildings that are practical to live and work in, suited to Kerala’s climate, and shaped
+      around the people who will use them.
+    </p>
+    <div class="md:col-span-6 md:col-start-7 prose-studio text-graphite">
+      <p>
+        Innovations Architectural Studio works with individuals planning a new home, owners of existing
+        residential and commercial property, and businesses that need a building or interior designed
+        around how they operate.
+      </p>
+      <p>
+        Alongside architectural design and building planning, the studio helps clients with the practical
+        steps around a building: drawings for <a href="/services/building-permit-assistance/">K-SMART
+        permit applications</a>, <a href="/services/building-estimation/">building estimates for bank
+        loans</a>, <a href="/services/3d-visualization/">3D visualisations</a>, <a
+        href="/services/interior-design/">interior design</a> and <a href="/services/renovation/">renovation</a>.
+      </p>
+      <p>
+        Most of our clients are in and around Ezhupunna, Kochi and the neighbouring parts of Ernakulam and
+        Alappuzha districts. Projects elsewhere in Kerala can be discussed.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-plaster-deep" aria-labelledby="tradition-heading">
+    <div class="container-site py-section grid gap-12 md:grid-cols-12">
+      <h2 id="tradition-heading" class="md:col-span-5 text-h2 max-w-[13ch]">Between tradition and the present</h2>
+      <div class="md:col-span-6 md:col-start-7 prose-studio text-graphite">
+        <p>
+          Traditional Kerala houses were built for the climate: steep tiled roofs that shed heavy rain,
+          deep eaves that shade the walls, verandahs that make the space between inside and outside
+          useful, and courtyards that bring in light and air.
+        </p>
+        <p>
+          Many families today want contemporary layouts, larger windows and cleaner lines. We see these as
+          compatible. A contemporary home can still use overhangs, cross ventilation and shaded outdoor
+          rooms, and a traditional-looking house can be planned for the way people live now.
+        </p>
+        <p>
+          Whether a client asks for a classic Kerala home, a modern tropical house or something in
+          between, the same questions guide the design: how the building meets the weather, how it opens
+          to the garden, and how the rooms support daily life.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-site py-section" aria-labelledby="approach-heading">
+    <h2 id="approach-heading" class="text-h2">Our approach</h2>
+    <DimensionRule class="my-12" />
+    <dl class="grid gap-x-10 gap-y-10 md:grid-cols-3">
+      <div>
+        <dt class="font-serif text-h4">Listen first</dt>
+        <dd class="mt-3 text-graphite">Every project begins with a conversation about how you live or work, your plot and your budget.</dd>
+      </div>
+      <div>
+        <dt class="font-serif text-h4">Function and beauty together</dt>
+        <dd class="mt-3 text-graphite">A building should work well every day and still be a pleasure to look at and spend time in.</dd>
+      </div>
+      <div>
+        <dt class="font-serif text-h4">Clear communication</dt>
+        <dd class="mt-3 text-graphite">Drawings and 3D views help you understand the design and make decisions with confidence.</dd>
+      </div>
+    </dl>
+  </section>
+
+  {team.length > 0 && (
+    <section class="container-site pb-section" aria-labelledby="team-heading">
+      <h2 id="team-heading" class="text-h2">The studio</h2>
+      <ul class="mt-12 grid gap-12 md:grid-cols-2">
+        {team.map((m) => (
+          <li>
+            <h3 class="font-serif text-h3">{m.name}</h3>
+            <p class="text-teak-dark">{m.role}</p>
+            <p class="mt-4 text-graphite max-w-md">{m.bio}</p>
+            {m.credentials && (
+              <ul class="mt-4 text-sm text-graphite grid gap-1">
+                {m.credentials.map((c) => <li>{c}</li>)}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <ContactBand />
+</BaseLayout>

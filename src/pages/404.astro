@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DimensionRule from '@/components/common/DimensionRule.astro';
+---
+
+<BaseLayout title="Page not found" description="The page you were looking for could not be found." noindex>
+  <section class="container-site py-section">
+    <DimensionRule label="404" class="max-w-md mb-12" />
+    <h1 class="text-h1 max-w-[14ch]">This page isn’t on the plan.</h1>
+    <p class="mt-6 text-lg text-graphite max-w-lg">
+      The address may have changed, or there may be a typo. These pages should help you find your way.
+    </p>
+    <ul class="mt-10 flex flex-wrap gap-4">
+      <li><a href="/" class="btn btn-solid">Go to the homepage</a></li>
+      <li><a href="/projects/" class="btn btn-line">See projects</a></li>
+      <li><a href="/contact/" class="btn btn-line">Contact the studio</a></li>
+    </ul>
+  </section>
+</BaseLayout>
