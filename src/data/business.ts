@@ -1,8 +1,6 @@
 /**
  * Single source of truth for business details.
  * Every page, the footer, the contact links and the structured data read from here.
- *
- * Items marked PROVISIONAL must be confirmed by the client before launch.
  */
 
 export const business = {
@@ -12,14 +10,12 @@ export const business = {
   description:
     'An architectural design and planning studio in Ezhupunna, Kochi, offering house design, building plans, permit drawing assistance, estimates, 3D visualisation and interior design across Kerala.',
 
-  // PROVISIONAL: from the latest promotional material.
   phone: {
-    display: '+91 70123 24410',
+    display: '+91 7012324410',
     e164: '+917012324410',
   },
   email: 'innovationsarchitecturalstudio@gmail.com',
 
-  // PROVISIONAL: confirm the number is WhatsApp-enabled before launch.
   whatsapp: {
     number: '917012324410',
     message:
@@ -54,9 +50,10 @@ export const business = {
 
 export const telHref = `tel:${business.phone.e164}`;
 export const mailHref = `mailto:${business.email}`;
-export const whatsappHref = `https://wa.me/${business.whatsapp.number}?text=${encodeURIComponent(
-  business.whatsapp.message,
-)}`;
+export function buildWhatsappHref(message: string = business.whatsapp.message): string {
+  return `https://wa.me/${business.whatsapp.number}?text=${encodeURIComponent(message)}`;
+}
+export const whatsappHref = buildWhatsappHref();
 
 export const locationLine = `${business.address.locality}, ${business.address.city}, ${business.address.region}`;
 

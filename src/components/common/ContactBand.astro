@@ -20,8 +20,9 @@ const {
         <h2 id="contact-band-heading" class="text-h1 font-light max-w-[14ch]">{heading}</h2>
         <p class="mt-6 max-w-lg text-plaster/80">{text}</p>
         <div class="mt-10 flex flex-wrap gap-4">
-          <a href="/contact/" class="btn btn-solid">Start a project</a>
-          <a href={whatsappHref} class="btn btn-line" target="_blank" rel="noopener">Message on WhatsApp</a>
+          <a href={whatsappHref} class="btn btn-solid" target="_blank" rel="noopener">Message on WhatsApp</a>
+          <a href={telHref} class="btn btn-line">Call now</a>
+          <a href="/contact/" class="btn btn-line">Start a project</a>
         </div>
       </div>
       <dl class="md:col-span-4 md:col-start-9 self-end grid gap-6">
