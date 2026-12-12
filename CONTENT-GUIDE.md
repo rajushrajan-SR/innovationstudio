@@ -35,7 +35,7 @@ gallery:
     alt: Side view showing the car porch and first-floor balcony
     kind: render    # render, photograph, interior, construction
 # Only add these when the client has confirmed them:
-# location: Ezhupunna, Kochi
+# location: Kochi, Kerala
 # year: 2025
 ---
 

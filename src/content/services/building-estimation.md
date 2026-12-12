@@ -3,7 +3,7 @@ title: Building estimation for bank loans
 shortTitle: Estimates for bank loans
 order: 3
 seoTitle: Building Estimate for Home Loan in Kerala
-description: Building cost estimates prepared from your drawings to support home loan and construction loan applications in Kochi and Kerala.
+description: Building cost estimates prepared from your drawings to support home loan and construction loan applications across Kerala.
 summary: Cost estimates prepared from your drawings, for home loan and construction loan applications.
 notice: An estimate supports your loan application but does not decide it. Loan approval and the amount sanctioned are decided only by your bank or lender.
 benefits:

@@ -1,6 +1,6 @@
 ---
 title: Stone and jali stair hall
-summary: A stair landing where a red stone-textured wall, a terracotta jali screen and an arched niche turn a passage into a feature.
+summary: A beautiful double-height courtyard with natural light, traditional jali work and a touch of warmth.
 categories: [interiors]
 presentation: interior
 cover: ../../assets/projects/stone-and-jali-stair-hall/stair-landing.jpg

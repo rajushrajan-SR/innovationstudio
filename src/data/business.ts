@@ -8,23 +8,23 @@ export const business = {
   shortName: 'Innovations',
   tagline: 'Architecture, building planning and interiors',
   description:
-    'An architectural design and planning studio in Ezhupunna, Kochi, offering house design, building plans, permit drawing assistance, estimates, 3D visualisation and interior design across Kerala.',
+    'An architectural design and planning studio in Kerala, offering house design, building plans, permit drawing assistance, estimates, 3D visualisation and interior design across Kerala.',
 
   phone: {
-    display: '+91 7012324410',
-    e164: '+917012324410',
+    display: '+91 7736273953',
+    e164: '+917736273953',
   },
   email: 'innovationsarchitecturalstudio@gmail.com',
 
   whatsapp: {
-    number: '917012324410',
+    number: '917736273953',
     message:
       'Hello Innovations Architectural Studio, I would like to discuss a building design or architectural project.',
   },
 
   address: {
-    locality: 'Ezhupunna',
-    city: 'Kochi',
+    locality: '',
+    city: '',
     region: 'Kerala',
     regionCode: 'KL',
     country: 'India',
@@ -45,7 +45,7 @@ export const business = {
     youtube: '' as string,
   },
 
-  areaServed: ['Ezhupunna', 'Kochi', 'Ernakulam', 'Alappuzha', 'Kerala'],
+  areaServed: ['Kerala', 'Kochi', 'Ernakulam', 'Alappuzha'],
 } as const;
 
 export const telHref = `tel:${business.phone.e164}`;
@@ -55,7 +55,13 @@ export function buildWhatsappHref(message: string = business.whatsapp.message): 
 }
 export const whatsappHref = buildWhatsappHref();
 
-export const locationLine = `${business.address.locality}, ${business.address.city}, ${business.address.region}`;
+export const locationLine = [
+  business.address.locality,
+  business.address.city,
+  business.address.region,
+]
+  .filter(Boolean)
+  .join(', ');
 
 export const socialLinks = Object.entries(business.social)
   .filter(([, url]) => Boolean(url))

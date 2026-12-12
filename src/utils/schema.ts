@@ -9,6 +9,7 @@ export function absoluteUrl(path: string, site: URL | undefined): string | undef
 export function organizationSchema(site: URL | undefined) {
   const url = absoluteUrl('/', site);
   const { address } = business;
+  const localityLine = [address.locality, address.city].filter(Boolean).join(', ');
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
@@ -19,7 +20,7 @@ export function organizationSchema(site: URL | undefined) {
     email: business.email,
     address: {
       '@type': 'PostalAddress',
-      addressLocality: `${address.locality}, ${address.city}`,
+      ...(localityLine && { addressLocality: localityLine }),
       addressRegion: address.region,
       addressCountry: address.countryCode,
       ...(address.streetAddress && { streetAddress: address.streetAddress }),

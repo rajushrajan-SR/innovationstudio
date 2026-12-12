@@ -22,8 +22,8 @@ const og = heroProject
 ---
 
 <BaseLayout
-  title="Innovations Architectural Studio | Architects in Ezhupunna, Kochi"
-  description="Architectural design, building plans, K-SMART permit drawing assistance, estimates for bank loans, 3D visualisation and interior design from a studio in Ezhupunna, Kochi, Kerala."
+  title="Innovations Architectural Studio | Architects in Kerala"
+  description="Architectural design, building plans, K-SMART permit drawing assistance, estimates for bank loans, 3D visualisation and interior design from a studio in Kerala."
   overlayHeader={Boolean(heroProject)}
   ogImage={og?.src}
   ogImageAlt={heroProject?.data.coverAlt}
@@ -37,7 +37,7 @@ const og = heroProject
   <section class="container-site py-section" aria-labelledby="intro-heading">
     <div class="grid gap-12 md:grid-cols-12 items-center">
       <div class="md:col-span-5">
-        <h2 id="intro-heading" class="text-h2 max-w-[12ch]">A design studio in Ezhupunna, Kochi</h2>
+        <h2 id="intro-heading" class="text-h2 max-w-[12ch]">A design studio in Kerala</h2>
         <div class="mt-8 prose-studio text-graphite">
           <p>
             Innovations Architectural Studio designs homes and commercial buildings, and the interiors
@@ -63,7 +63,7 @@ const og = heroProject
             class="w-full h-auto"
           />
           <figcaption class="mt-3 text-sm text-graphite">
-            {introProject.data.title}, {midSentence(presentationLabels[introProject.data.presentation])}
+            {introProject.data.summary}
           </figcaption>
         </figure>
       )}

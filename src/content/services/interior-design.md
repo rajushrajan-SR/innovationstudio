@@ -2,8 +2,8 @@
 title: Interior design
 shortTitle: Interior design
 order: 5
-seoTitle: Interior Design for Homes in Kochi, Kerala
-description: Interior design for new and existing homes and commercial spaces in Kochi, planned around how each room is used, with layouts, materials, lighting and 3D views.
+seoTitle: Interior Design for Homes in Kerala
+description: Interior design for new and existing homes and commercial spaces across Kerala, planned around how each room is used, with layouts, materials, lighting and 3D views.
 summary: Interiors planned around how each room is used, from layout and storage to materials and light.
 benefits:
   - title: Rooms that work hard

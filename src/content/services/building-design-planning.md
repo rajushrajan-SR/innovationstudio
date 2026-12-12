@@ -2,8 +2,8 @@
 title: Architectural design and building planning
 shortTitle: Building design and planning
 order: 1
-seoTitle: House Design and Building Planning in Kochi, Kerala
-description: Architectural design and building plans for homes and commercial buildings in Ezhupunna, Kochi and across Kerala, planned around your site, budget and way of living.
+seoTitle: House Design and Building Planning in Kerala
+description: Architectural design and building plans for homes and commercial buildings across Kerala, planned around your site, budget and way of living.
 summary: Plans for homes and commercial buildings that start with your site, your budget and the way you live.
 benefits:
   - title: A plan that fits the plot
@@ -29,8 +29,8 @@ faqs:
     a: Yes. Some clients want a traditional Kerala character with sloped tiled roofs and verandahs, others want a contemporary flat-roofed home, and many want something between the two. The design is shaped around your preference and the site.
   - q: Do you design commercial buildings as well as homes?
     a: Yes, the studio plans both residential and commercial buildings. The scope for each project is agreed after the first discussion.
-  - q: Can you work on a plot outside Kochi?
-    a: Please get in touch with the location. Projects in and around Ezhupunna and Kochi are the studio's main focus, and other locations in Kerala can be discussed.
+  - q: Which areas in Kerala do you work in?
+    a: Please get in touch with the location. The studio works on projects across Kerala, including Kochi, Ernakulam, Alappuzha and surrounding districts.
 related:
   - 3d-visualization
   - building-permit-assistance
